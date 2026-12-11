@@ -20,10 +20,21 @@ AI-гаар тест бичүүлээд аль нь буруугаа олох н
 
 
 def is_valid_email(email):
-    if "@" not in email:
+    if email.count("@") != 1:
         return False
-    if email.endswith("@test.com"):
+
+    local, domain = email.split("@")
+    if not local or "." not in domain:
         return False
+
+    # Домэйны хоосон шошго агуулж болохгүй (жишээ нь a@.com).
+    if any(not label for label in domain.split(".")):
+        return False
+
+    # Домэйн нэр case-insensitive тул test.com-ийн хориг том/жижиг үсгээс үл хамаарна.
+    if domain.casefold() == "test.com":
+        return False
+
     return True
 
 
