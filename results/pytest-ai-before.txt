@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/nursultan/Documents/26-27/F.CSA313/lab14/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nursultan/Documents/26-27/F.CSA313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 12 items
+
+tests_ai/test_validators.py::test_email_with_single_at_and_dotted_domain_is_valid PASSED [  8%]
+tests_ai/test_validators.py::test_email_without_at_is_invalid PASSED     [ 16%]
+tests_ai/test_validators.py::test_email_with_more_than_one_at_is_invalid FAILED [ 25%]
+tests_ai/test_validators.py::test_email_domain_without_dot_is_invalid FAILED [ 33%]
+tests_ai/test_validators.py::test_email_with_empty_local_part_is_invalid FAILED [ 41%]
+tests_ai/test_validators.py::test_email_with_empty_domain_label_is_invalid FAILED [ 50%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected PASSED     [ 58%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected_without_case_sensitivity FAILED [ 66%]
+tests_ai/test_validators.py::test_password_shorter_than_eight_characters_is_weak PASSED [ 75%]
+tests_ai/test_validators.py::test_eight_letters_without_digit_is_medium PASSED [ 83%]
+tests_ai/test_validators.py::test_eight_digits_without_letter_is_medium PASSED [ 91%]
+tests_ai/test_validators.py::test_eight_characters_with_letter_and_digit_is_strong PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_email_with_more_than_one_at_is_invalid __________________
+
+    def test_email_with_more_than_one_at_is_invalid():
+>       assert is_valid_email("nara@team@example.org") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('nara@team@example.org')
+
+tests_ai/test_validators.py:15: AssertionError
+___________________ test_email_domain_without_dot_is_invalid ___________________
+
+    def test_email_domain_without_dot_is_invalid():
+>       assert is_valid_email("nara@example") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('nara@example')
+
+tests_ai/test_validators.py:19: AssertionError
+_________________ test_email_with_empty_local_part_is_invalid __________________
+
+    def test_email_with_empty_local_part_is_invalid():
+>       assert is_valid_email("@example.org") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.org')
+
+tests_ai/test_validators.py:23: AssertionError
+________________ test_email_with_empty_domain_label_is_invalid _________________
+
+    def test_email_with_empty_domain_label_is_invalid():
+        # Сонголт: a@.com-ийг хүчинтэй биш гэж үзэв; b.co жишээ нь цэгийн хоёр
+        # талд домэйны хэсэгтэй байгааг харуулж байна.
+>       assert is_valid_email("a@.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@.com')
+
+tests_ai/test_validators.py:29: AssertionError
+__________ test_test_com_domain_is_rejected_without_case_sensitivity ___________
+
+    def test_test_com_domain_is_rejected_without_case_sensitivity():
+        # Домэйны нэрний үсгийн том/жижиг нь утгыг өөрчлөхгүй гэж сонгов.
+>       assert is_valid_email("NARA@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('NARA@TEST.COM')
+
+tests_ai/test_validators.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_with_more_than_one_at_is_invalid
+FAILED tests_ai/test_validators.py::test_email_domain_without_dot_is_invalid
+FAILED tests_ai/test_validators.py::test_email_with_empty_local_part_is_invalid
+FAILED tests_ai/test_validators.py::test_email_with_empty_domain_label_is_invalid
+FAILED tests_ai/test_validators.py::test_test_com_domain_is_rejected_without_case_sensitivity
+========================= 5 failed, 7 passed in 0.02s ==========================

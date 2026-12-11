@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/nursultan/Documents/26-27/F.CSA313/lab14/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nursultan/Documents/26-27/F.CSA313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_without_at_is_rejected_by_current_code PASSED [ 12%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_any_at_is_accepted_by_current_code PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_email_with_multiple_at_is_accepted_by_current_code PASSED [ 37%]
+tests_ai_code_only/test_validators_code_only.py::test_exact_test_com_suffix_is_rejected_by_current_code PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_uppercase_test_com_is_accepted_by_current_code PASSED [ 62%]
+tests_ai_code_only/test_validators_code_only.py::test_short_password_is_weak_by_current_code PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_long_letters_only_password_is_medium_by_current_code PASSED [ 87%]
+tests_ai_code_only/test_validators_code_only.py::test_long_mixed_password_is_strong_by_current_code PASSED [100%]
+
+============================== 8 passed in 0.01s ===============================
