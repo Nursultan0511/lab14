@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/nursultan/Documents/26-27/F.CSA313/lab14/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/nursultan/Documents/26-27/F.CSA313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 29 items
+
+tests_ai/test_validators.py::test_email_with_single_at_and_dotted_domain_is_valid PASSED [  3%]
+tests_ai/test_validators.py::test_email_without_at_is_invalid PASSED     [  6%]
+tests_ai/test_validators.py::test_email_with_more_than_one_at_is_invalid PASSED [ 10%]
+tests_ai/test_validators.py::test_email_domain_without_dot_is_invalid PASSED [ 13%]
+tests_ai/test_validators.py::test_email_with_empty_local_part_is_invalid PASSED [ 17%]
+tests_ai/test_validators.py::test_email_with_empty_domain_label_is_invalid PASSED [ 20%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected PASSED     [ 24%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected_without_case_sensitivity PASSED [ 27%]
+tests_ai/test_validators.py::test_password_shorter_than_eight_characters_is_weak PASSED [ 31%]
+tests_ai/test_validators.py::test_eight_letters_without_digit_is_medium PASSED [ 34%]
+tests_ai/test_validators.py::test_eight_digits_without_letter_is_medium PASSED [ 37%]
+tests_ai/test_validators.py::test_eight_characters_with_letter_and_digit_is_strong PASSED [ 41%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 44%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 48%]
+test_check_staff.py::test_u2_reused_id_for_another_name_is_found PASSED  [ 51%]
+test_check_staff.py::test_u2_same_person_id_is_not_a_conflict PASSED     [ 55%]
+test_check_staff.py::test_completeness_finds_required_blank_and_placeholder PASSED [ 58%]
+test_check_staff.py::test_completeness_allows_blank_optional_fields PASSED [ 62%]
+test_check_staff.py::test_validity_finds_bad_email_and_date PASSED       [ 65%]
+test_check_staff.py::test_validity_accepts_format_and_as_of_boundary_values PASSED [ 68%]
+test_check_staff.py::test_validity_finds_bad_id_phone_room_and_updated_date PASSED [ 72%]
+test_check_staff.py::test_consistency_finds_latin_homoglyph_and_bad_category PASSED [ 75%]
+test_check_staff.py::test_consistency_finds_extra_spaces_and_unknown_job_title PASSED [ 79%]
+test_check_staff.py::test_consistency_accepts_cyrillic_hyphen_and_exact_categories PASSED [ 82%]
+test_check_staff.py::test_accuracy_finds_unknown_unit_and_wrong_reference_name PASSED [ 86%]
+test_check_staff.py::test_accuracy_accepts_exact_reference_pair PASSED   [ 89%]
+test_check_staff.py::test_timeliness_finds_date_before_two_year_cutoff PASSED [ 93%]
+test_check_staff.py::test_timeliness_accepts_exact_two_year_boundary PASSED [ 96%]
+test_check_staff.py::test_k_anonymity_returns_only_singleton_qi_rows PASSED [100%]
+
+============================== 29 passed in 0.03s ==============================
